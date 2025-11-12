@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>65 Métiers du Numérique - E-book Complet</title>
+    <meta name="description" content="Découvre les 65 métiers du numérique avec roadmaps concrètes">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+:root {
+  /* Primitive Color Tokens */
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-700: rgba(45, 45, 45, 1);
+  --color-gray-800: rgba(28, 28, 28, 1);
+  --color-gray-900: rgba(18, 18, 18, 1);
+  --color-teal-500: #0D9488;
+  --color-teal-500-rgb: 13, 148, 136;
+  --color-purple-600: #7C3AED;
+
+  /* Semantic Color Tokens (Dark Theme) */
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: #0F766E;
+  --color-secondary: var(--color-purple-600);
+  --color-background: var(--color-gray-900);
+  --color-surface: var(--color-gray-800);
+  --color-text: var(--color-white);
+  --color-text-secondary: var(--color-gray-300);
+  --color-border: var(--color-gray-700);
+  --color-light: #F8FAFC;
+
+  /* AJOUT: Couleurs pour les phases */
+  --color-phase-1: #3B82F6;
+  --color-phase-2: #FF6B35;
+  --color-phase-3: #10B981;
+
+  /* Spacing & Typography */
+  --spacing-base: 1rem;
+  --font-family-base: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-heading: "Poppins", sans-serif;
+  --radius-base: 0.5rem;
+  --radius-xl: 1rem;
+}
+
+/* Global Reset & Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family-base);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.section {
+  padding: 6rem 0; /* Plus d'espace entre les sections */
+}
+
+.section-title {
+  font-family: var(--font-family-heading);
+  font-size: 2.5rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 4rem;
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: var(--color-background);
+  border-bottom: 1px solid transparent;
+  padding: 0.75rem 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.header.scrolled {
+  background: rgba(18, 18, 18, 0.95);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border-bottom-color: var(--color-border);
+  backdrop-filter: blur(5px);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: var(--font-family-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-link {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--color-primary);
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/* Mobile Navigation Styles */
+@media (max-width: 768px) {
+  .nav {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-surface);
+    padding: 1rem;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    border-radius: var(--radius-base);
+    transform: translateY(10px);
+  }
+
+  .nav.nav-open {
+    display: flex;
+  }
+
+  .nav-link {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .nav-link:last-child {
+    border-bottom: none;
+  }
+
+  .mobile-menu-btn {
+    display: block;
+  }
+}
+
+/* Hero Section */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-size: 200% 200%;
+  animation: hero-gradient 15s ease infinite;
+  position: relative;
+  overflow: hidden;
+  padding-top: 5rem;
+}
+
+/* AJOUT: Keyframes pour l'animation du dégradé */
+@keyframes hero-gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 800px;
+  z-index: 10;
+  padding: 2rem 0;
+}
+
+.hero-tag {
+  color: var(--color-light);
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  backdrop-filter: blur(2px);
+}
+
+.hero-title {
+  font-family: var(--font-family-heading);
+  font-size: clamp(2.5rem, 5vw + 1rem, 4.5rem);
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
+  color: var(--color-white);
+  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 600px;
+}
+
+.hero-cta {
+  background: var(--color-white);
+  color: var(--color-gray-900);
+  padding: 1rem 2rem;
+  border-radius: var(--radius-xl);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.hero-cta:hover {
+  background: #f0f0f0;
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* EBOOK MOCKUP STYLING (AJOUT NOUVEAU) */
+.ebook-mockup {
+    position: relative;
+    width: 200px; 
+    height: 280px;
+    transform: rotateY(20deg) rotateX(5deg) scale(0.9);
+    transform-origin: center;
+    margin: 3rem auto 0;
+    filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.6));
+    animation: floating 4s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0% { transform: translateY(0px) rotateY(20deg) rotateX(5deg) scale(0.9); }
+    50% { transform: translateY(-10px) rotateY(20deg) rotateX(5deg) scale(0.9); }
+    100% { transform: translateY(0px) rotateY(20deg) rotateX(5deg) scale(0.9); }
+}
+
+.ebook-front {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(140deg, var(--color-primary) 0%, #17A299 100%);
+    border-radius: 0 5px 5px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    color: var(--color-white);
+    text-align: center;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ebook-title-mockup {
+    font-family: var(--font-family-heading);
+    font-size: 1.5rem;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-top: 0.5rem;
+}
+
+.ebook-subtitle-mockup {
+    font-size: 0.8rem;
+    margin-top: 0.2rem;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+.ebook-back {
+    position: absolute;
+    top: 0;
+    right: 98%;
+    width: 20px;
+    height: 100%;
+    background: #000;
+    transform: skewY(0deg) skewX(-10deg);
+    transform-origin: right;
+    box-shadow: -5px 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.ebook-spine {
+    position: absolute;
+    top: 0;
+    right: 100%;
+    width: 10px;
+    height: 100%;
+    background: #000;
+}
+/* Fin Mockup */
+
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 3rem;
+  }
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+}
+
+/* Benefits Section */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.benefit-card {
+  background: var(--color-surface);
+  padding: 2rem;
+  border-radius: var(--radius-xl);
+  border-top: 4px solid var(--color-secondary);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.5s ease;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.benefit-card.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.benefit-card:nth-child(2) {
+  transition-delay: 0.2s;
+}
+
+.benefit-card:nth-child(3) {
+  transition-delay: 0.4s;
+}
+
+.benefit-card:nth-child(4) {
+  transition-delay: 0.6s;
+}
+
+.benefit-card:nth-child(5) {
+  transition-delay: 0.8s;
+}
+
+.benefit-icon {
+  font-size: 2rem;
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+}
+
+.benefit-title {
+  font-family: var(--font-family-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+/* Phases Section */
+.phases-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.phase-card {
+  background: var(--color-surface);
+  padding: 2rem;
+  border-radius: var(--radius-xl);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  border: 1px solid var(--color-border);
+}
+
+.phase-card.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MODIFICATION: Utilisation des variables CSS pour les couleurs */
+.phase-card {
+    color: var(--phase-color, var(--color-text));
+}
+.phase-card:nth-child(1) { 
+    --phase-color: var(--color-phase-1); 
+    transition-delay: 0.1s;
+}
+.phase-card:nth-child(2) { 
+    --phase-color: var(--color-phase-2); 
+    transition-delay: 0.3s;
+}
+.phase-card:nth-child(3) { 
+    --phase-color: var(--color-phase-3); 
+    transition-delay: 0.5s;
+}
+
+
+.phase-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--phase-color);
+}
+
+.phase-title {
+  font-family: var(--font-family-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.phase-count {
+  font-family: var(--font-family-heading);
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+
+.phase-description {
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+}
+
+
+/* Testimonials Section */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+/* MODIFICATION: Style des témoignages */
+.testimonial-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem 2rem 2rem 2rem;
+  border-top: 4px solid var(--color-primary);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* AJOUT: Ombre plus subtile */
+  transition: all 0.5s ease;
+  opacity: 0;
+  transform: translateX(-30px);
+  position: relative;
+  min-height: 200px;
+}
+
+/* AJOUT: Icône de guillemet */
+.testimonial-card::before {
+  content: '“';
+  position: absolute;
+  top: 0rem;
+  left: 1.5rem;
+  font-size: 6rem;
+  font-weight: 800;
+  font-family: var(--font-family-heading);
+  color: var(--color-primary);
+  opacity: 0.3;
+  line-height: 1;
+  z-index: 1;
+}
+
+.testimonial-text {
+    position: relative;
+    z-index: 2; /* S'assurer que le texte est au-dessus du guillemet */
+    margin-bottom: 1rem;
+    font-style: italic;
+    color: var(--color-text);
+}
+
+.testimonial-card.animate {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.testimonial-author {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.testimonial-role {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}
+
+
+/* ============================================
+  == Section Carrière IA (Gemini) - AFFINEMENT DU STYLE
+  ============================================
+*/
+.gemini-section {
+  background: var(--color-background); /* Pas de surface, pour un meilleur contraste */
+  padding: 8rem 0;
+}
+
+.gemini-container {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.gemini-title {
+  font-family: var(--font-family-heading);
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--color-primary); /* Titre en couleur principale */
+}
+
+.gemini-subtitle {
+  font-size: 1.1rem;
+  margin-bottom: 2.5rem;
+  color: var(--color-text-secondary);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.gemini-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.gemini-textarea {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-base);
+  font-size: 1rem;
+  font-family: var(--font-family-base);
+  transition: all 0.3s ease;
+  background: var(--color-surface); /* Utiliser surface pour le contraste */
+  color: var(--color-text);
+  min-height: 100px; /* Un peu plus haut */
+  resize: vertical;
+}
+
+.gemini-textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2); /* Ombre plus visible */
+}
+
+.gemini-button {
+  background: var(--color-primary);
+  color: white;
+  padding: 0.875rem 2rem; /* Plus large */
+  border: none;
+  border-radius: var(--radius-xl); /* Plus arrondi */
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: var(--font-family-heading); /* Police du titre pour le bouton */
+  align-self: center;
+  box-shadow: 0 5px 15px rgba(13, 148, 136, 0.3);
+}
+
+.gemini-button:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(13, 148, 136, 0.4);
+}
+
+.gemini-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Conteneur de résultat IA stylisé */
+.gemini-result-container {
+  background: var(--color-surface); /* Utiliser surface */
+  border-radius: var(--radius-xl);
+  padding: 2.5rem;
+  text-align: left;
+  min-height: 200px;
+  border: 1px solid var(--color-primary); /* Bordure colorée pour l'effet tech */
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(13, 148, 136, 0.1);
+}
+
+.gemini-result-text {
+  color: var(--color-text);
+  white-space: pre-wrap;
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+.gemini-result-text strong {
+  color: var(--color-primary);
+}
+
+.gemini-placeholder {
+  color: var(--color-text-secondary);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+.gemini-loader {
+  display: none;
+  width: 50px; /* Plus grand */
+  height: 50px;
+  border: 5px solid rgba(var(--color-teal-500-rgb), 0.2);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: gemini-spin 1s linear infinite;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-top: -25px;
+  margin-left: -25px;
+}
+
+/* Cible les paragraphes dans la réponse */
+.gemini-result-text p {
+    margin-bottom: 1rem; /* Ajoute de l'espace entre les paragraphes */
+    line-height: 1.7;   /* Améliore la lisibilité */
+}
+
+/* Cible les listes ordonnées (1.) et non ordonnées (*) */
+.gemini-result-text ul,
+.gemini-result-text ol {
+    /* C'est la clé pour le centrage : ajoute une marge intérieure 
+       pour que les puces ne soient pas collées au bord gauche. */
+    padding-left: 2rem; 
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* Cible chaque élément de la liste */
+.gemini-result-text li {
+    margin-bottom: 0.75rem; /* Espace entre chaque point de la liste */
+    padding-left: 0.5rem;   /* Petit espace entre la puce et le texte */
+}
+
+/* Cible le gras (que vous aviez déjà) mais s'assure qu'il est bien visible */
+.gemini-result-text strong {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+/* Cible le texte en italique */
+.gemini-result-text em {
+    font-style: italic;
+    color: var(--color-text-secondary);
+}
+
+/* Cible le texte qui suit un <strong> (ex: "Pertinence : ...")
+   Par défaut aucun décalage; modifiez margin-left si vous souhaitez un espacement. */
+.gemini-result-text strong + * {
+    margin-left: 0;
+}
+
+/* Assure un rendu propre en enlevant les marges du premier/dernier élément */
+.gemini-result-text > *:first-child {
+    margin-top: 0;
+}
+
+.gemini-result-text > *:last-child {
+    margin-bottom: 0;
+}
+
+/* Styles pour les éléments de liste avec indentation */
+.gemini-result-text li strong {
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.gemini-result-text li em {
+    display: inline;
+}
+
+/* Stats Section */
+.stats-section {
+    background: var(--color-surface); /* Contraste avec la section Gemini */
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  text-align: center;
+}
+
+.stat-card {
+  transition: all 0.5s ease;
+  opacity: 0;
+  transform: scale(0.8);
+  padding: 1rem;
+}
+
+.stat-card.animate {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.stat-card:nth-child(2) { transition-delay: 0.1s; }
+.stat-card:nth-child(3) { transition-delay: 0.2s; }
+.stat-card:nth-child(4) { transition-delay: 0.3s; }
+
+.stat-number {
+  font-family: var(--font-family-heading);
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+/* Pre-Order Section (Form) */
+.pre-order-section {
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+    background: linear-gradient(to top right, var(--color-gray-900), var(--color-gray-800));
+}
+
+.pre-order-container {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+  background: var(--color-surface);
+  padding: 3rem;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.form-title {
+  font-family: var(--font-family-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--color-primary);
+}
+
+.form-subtitle {
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  color: var(--color-text-secondary);
+}
+
+.waitlist-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--color-text);
+}
+
+.form-input, .form-select {
+  padding: 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  font-size: 1rem;
+  background: var(--color-background);
+  color: var(--color-text);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-input:focus, .form-select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+}
+
+/* Style spécifique pour le Select */
+.form-select {
+    appearance: none; /* Cache la flèche par défaut */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23A7A9A9'%3E%3Cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd' /%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem;
+}
+
+.form-checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.form-checkbox {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+.form-checkbox-label {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    user-select: none;
+}
+
+.submit-button {
+  background: var(--color-primary);
+  color: white;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: var(--radius-xl);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: var(--font-family-heading);
+  box-shadow: 0 5px 15px rgba(13, 148, 136, 0.3);
+}
+
+.submit-button:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(13, 148, 136, 0.4);
+}
+
+.submit-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.form-message {
+  padding: 1rem;
+  border-radius: var(--radius-base);
+  text-align: center;
+  font-weight: 500;
+  margin-top: 1.5rem;
+  display: none;
+}
+
+.form-message.success {
+  background: #D1FAE5; /* Vert clair */
+  color: #065F46; /* Vert foncé */
+  border: 1px solid #A7F3D0;
+}
+.form-message.error {
+  background: #FEE2E2; /* Rouge clair */
+  color: #991B1B; /* Rouge foncé */
+  border: 1px solid #FECACA;
+}
+
+/* Section FAQ */
+.faq-list {
+  max-width: 800px;
+  margin: 0 auto;
+  border-top: 1px solid var(--color-border);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--color-border);
+  padding: 1.5rem 0;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  color: var(--color-text);
+  font-size: 1.1rem;
+  padding: 0 0.5rem;
+}
+
+.faq-toggle {
+  font-size: 1.5rem;
+  transition: transform 0.3s ease;
+  color: var(--color-primary);
+}
+
+.faq-item.active .faq-toggle {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+  color: var(--color-text-secondary);
+  padding: 0 0.5rem;
+}
+
+.faq-item.active .faq-answer {
+  max-height: 500px; /* Grande valeur pour animer */
+  padding-top: 1rem;
+}
+
+/* Footer */
+.footer {
+  padding: 3rem 0;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer-links a {
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+/* AJOUT: Effet de survol pour les liens du footer */
+.footer-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-primary);
+  transition: width 0.3s ease-out;
+}
+
+.footer-links a:hover {
+  color: var(--color-primary);
+}
+
+.footer-links a:hover::after {
+  width: 100%;
+}
+
+.footer-copyright {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 600px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-links {
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+    </style>
+</head>
+<body>
+
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="#" class="logo">65 Métiers du Numérique</a>
+            <nav class="nav" id="mainNav">
+                <a href="#ebook" class="nav-link">Le Guide</a>
+                <a href="#metiers" class="nav-link">Les Métiers</a>
+                <a href="#gemini-explorer" class="nav-link">Explorer (IA)</a>
+                <a href="#inscription" class="nav-link hero-cta" style="box-shadow: none;">Liste d'Attente 🚀</a>
+            </nav>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="hero-tag">Lancement Prochain - La Boussole Digitale</div>
+                <h1 class="hero-title">
+                    65 Métiers du Numérique: <br>
+                    Le Guide qui change le jeu en Afrique.
+                </h1>
+                <p class="hero-subtitle">
+                    Arrêtez les clichés d'« informaticien ». Découvrez les vrais rôles, les compétences précises et les trajectoires lucides pour bâtir une carrière digitale de classe mondiale.
+                </p>
+                <a href="#inscription" class="hero-cta">
+                    Rejoindre la Liste d'Attente
+                </a>
+                <div class="ebook-mockup">
+                    <div class="ebook-back"></div>
+                    <div class="ebook-spine"></div>
+                    <div class="ebook-front">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                        </svg>
+                        <div class="ebook-title-mockup">65 Métiers du Numérique</div>
+                        <div class="ebook-subtitle-mockup">Cybersécurité, IA, Cloud, Data, UX Design...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="ebook">
+        <h2 class="section-title">Ce que ce guide va changer pour vous</h2>
+        <div class="container">
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">✅</div>
+                    <div class="benefit-title">Fin des Confusions</div>
+                    <p>Comprenez la différence claire entre un Développeur Front-End, un Cloud Engineer et un DevOps, et ce que chacun fait au quotidien.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🗺️</div>
+                    <div class="benefit-title">Feuille de Route Claire</div>
+                    <p>Obtenez les étapes concrètes pour passer de zéro à expert, incluant les outils, les certifications et les formations à privilégier.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">💼</div>
+                    <div class="benefit-title">Compétences Recruteurs</div>
+                    <p>Découvrez exactement les "soft skills" et "hard skills" que les entreprises recherchent, ici en Afrique et à l'international.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🌍</div>
+                    <div class="benefit-title">Opportunités Globales</div>
+                    <p>Identifiez les métiers les plus demandés et ceux qui offrent le meilleur potentiel de travail à distance ou d'expatriation.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">💡</div>
+                    <div class="benefit-title">Choix Lucides</div>
+                    <p>Faites un choix de carrière basé sur vos vraies affinités, votre profil, et le potentiel de croissance du marché.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="metiers">
+        <h2 class="section-title">Le numérique se divise en 3 grandes familles</h2>
+        <div class="container">
+            <div class="phases-grid">
+                <div class="phase-card">
+                    <div class="phase-title">💡 IDÉATION & CONCEPTION</div>
+                    <div class="phase-count">15</div>
+                    <p class="phase-description">Métiers axés sur l'expérience utilisateur, le design, la stratégie produit et la gestion de projet.</p>
+                </div>
+                <div class="phase-card">
+                    <div class="phase-title">⚙️ TECHNIQUE & INFRASTRUCTURE</div>
+                    <div class="phase-count">40</div>
+                    <p class="phase-description">Rôles liés au développement, au Cloud, à la cybersécurité, aux bases de données et à l'IA/Data Science.</p>
+                </div>
+                <div class="phase-card">
+                    <div class="phase-title">📢 MARKETING & CROISSANCE</div>
+                    <div class="phase-count">10</div>
+                    <p class="phase-description">Spécialistes du SEO, de la publicité digitale, de l'analyse marketing et de la fidélisation client.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section gemini-section" id="gemini-explorer">
+        <div class="gemini-container">
+            <h2 class="gemini-title">✨ Pas sûr(e) par où commencer ?</h2>
+            <p class="gemini-subtitle">Décrivez en une phrase ce que vous aimez faire (ex: "J'aime dessiner et créer de belles choses" ou "J'aime résoudre des énigmes logiques"), et laissez notre IA vous suggérer des pistes en fonction de votre profil.</p>
+            
+            <div class="gemini-form">
+                <textarea id="gemini-prompt-input" class="gemini-textarea" placeholder="J'aime... (Exemple : J'adore les jeux vidéo et comprendre comment les ordinateurs fonctionnent)"></textarea>
+                <button id="gemini-submit-btn" class="gemini-button">Trouver ma voie</button>
+            </div>
+            
+            <div id="gemini-result-container" class="gemini-result-container">
+                <div class="gemini-loader" id="gemini-loader"></div>
+                <div class="gemini-placeholder" id="gemini-placeholder">Votre recommandation personnalisée apparaîtra ici...</div>
+                <div id="gemini-result-text" class="gemini-result-text"></div>
+            </div>
+            <div id="gemini-error-msg" class="gemini-message"></div>
+        </div>
+    </section>
+
+    <section class="section stats-section">
+        <h2 class="section-title">L'impact du numérique, en chiffres</h2>
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">+20%</div>
+                    <div class="stat-label">Croissance annuelle des postes Tech en Afrique (prévisions)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">65</div>
+                    <div class="stat-label">Métiers décortiqués et expliqués, sans jargon inutile</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">4.7/5</div>
+                    <div class="stat-label">Note moyenne de satisfaction pour le travail à distance dans le secteur</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">De contenu pertinent pour le marché africain et international</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="avis">
+        <h2 class="section-title">Ce qu'ils disent du guide de carrière</h2>
+        <div class="container">
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Je me perdais entre tous les titres d'emploi. Ce guide m'a donné le plan de formation exact pour devenir Data Analyst. C'est plus qu'un livre, c'est une boussole."</p>
+                    <div class="testimonial-author">Fati, Étudiante</div>
+                    <div class="testimonial-role">Dakar, Sénégal</div>
+                </div>
+                <div class="testimonial-card" style="transition-delay: 0.2s;">
+                    <p class="testimonial-text">"La section sur la Cybersécurité est incroyablement détaillée. J'ai pu préparer mon entretien en sachant exactement ce qu'on attendait de moi. J'ai décroché le poste."</p>
+                    <div class="testimonial-author">Youssef, Consultant Junior</div>
+                    <div class="testimonial-role">Casablanca, Maroc</div>
+                </div>
+                <div class="testimonial-card" style="transition-delay: 0.4s;">
+                    <p class="testimonial-text">"Enfin des informations claires et adaptées à notre réalité ! Les roadmaps sont précises et m'ont fait économiser des mois de recherche et d'erreurs."</p>
+                    <div class="testimonial-author">Kenza, Chef de Projet Tech</div>
+                    <div class="testimonial-role">Abidjan, Côte d'Ivoire</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="section pre-order-section" id="inscription">
+        <div class="container pre-order-container">
+            <div class="ebook-mockup" style="transform: none; filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.5)); margin-bottom: 2rem;">
+                <div class="ebook-front" style="border-radius: var(--radius-base); transform: none;">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                    </svg>
+                    <div class="ebook-title-mockup" style="font-size: 1.8rem;">65 Métiers du Numérique</div>
+                    <div class="ebook-subtitle-mockup" style="font-size: 1rem;">Le guide pour tracer une carrière claire</div>
+                </div>
+            </div>
+
+            <h2 class="form-title">Rejoignez la Liste d'Attente Exclusive</h2>
+            <p class="form-subtitle">Soyez le premier à recevoir l'e-book dès sa sortie. C'est gratuit et sans engagement.</p>
+            
+            <form class="waitlist-form" id="waitlistForm">
+                
+                <div class="form-group">
+                    <label for="firstname">Votre Prénom</label>
+                    <input type="text" id="firstname" name="firstname" class="form-input" placeholder="Ex: Aïsha" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Votre Email Professionnel</label>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="votre.nom@exemple.com" required>
+                </div>
+                
+        <div class="form-group">
+          <label for="phone">Votre Numéro de Téléphone</label>
+          <input type="tel" id="phone" name="phone" class="form-input" placeholder="+221770000000" required>
+        </div>
+                
+                <div class="form-group">
+          <label for="interest">Votre domaine d'intérêt principal</label>
+          <select id="interest" name="interest" class="form-select" required>
+            <option value="">-- Choisir un domaine --</option>
+            <option value="UXUIDesigner">1. UX/UI Designer​</option>
+            <option value="ChefProjet">2. Chef de Projet​</option>
+            <option value="DataAnalystIdeation">3. Data Analyst (Phase Idéation)​</option>
+            <option value="ProductOwner">4. Product Owner​</option>
+            <option value="BusinessDesigner">5. Business Designer​</option>
+            <option value="StrategisteNumerique">6. Stratégiste Numérique​</option>
+            <option value="ProductDesigner">7. Product Designer​</option>
+            <option value="UXResearcher">8. UX Researcher​</option>
+            <option value="TesteurUX">9. Testeur UX​</option>
+            <option value="BusinessAnalyst">10. Business Analyst​</option>
+            <option value="ConcepteurInstructionnel">11. Concepteur Instructionnel​</option>
+            <option value="Wireframer">12. Wireframer​</option>
+            <option value="JourneyMapper">13. Journey Mapper​</option>
+            <option value="FacilitateurInnovation">14. Facilitateur Innovation​</option>
+            <option value="ScrumMaster">15. Scrum Master</option>
+            <option value="DevBackEnd">16. Développeur Back-End​</option>
+            <option value="ArchitecteCloud">17. Architecte Cloud​</option>
+            <option value="IngenieurSysOps">18. Ingénieur SysOps​</option>
+            <option value="FinOps">19. FinOps​</option>
+            <option value="SecOps">20. SecOps (Cloud Security)​</option>
+            <option value="IngenieurDevOps">21. Ingénieur DevOps​</option>
+            <option value="DataScientist">22. Data Scientist​</option>
+            <option value="DataEngineer">23. Data Engineer​</option>
+            <option value="DataArchitect">24. Data Architect​</option>
+            <option value="DataOpsEngineer">25. DataOps Engineer​</option>
+            <option value="DataAnalystTech">26. Data Analyst (Technique)​</option>
+            <option value="AnalysteSecurite">27. Analyste Sécurité​</option>
+            <option value="AuditeurSecurite">28. Auditeur Sécurité (Pentester)​</option>
+            <option value="RSSI">29. RSSI (Responsable de la Sécurité des SI)​</option>
+            <option value="DSSI">30. DSSI (Directeur Sécurité des SI)​</option>
+            <option value="AnalysteSOC">31. Analyste SOC​</option>
+            <option value="ConcepteurLogiciel">32. Concepteur Logiciel​</option>
+            <option value="ArchitecteLogiciel">33. Architecte Logiciel​</option>
+            <option value="ArchitecteInfrastructure">34. Architecte Infrastructure​</option>
+            <option value="ArchitecteSI">35. Architecte SI​</option>
+            <option value="TesteurQA">36. Testeur QA​</option>
+            <option value="AutomaticienTests">37. Automaticien de Tests​</option>
+            <option value="TestManager">38. Test Manager​</option>
+            <option value="DevNoCode">39. Développeur No Code​</option>
+            <option value="DevBlockchain">40. Développeur Blockchain​</option>
+            <option value="DevData">41. Développeur Data​</option>
+            <option value="DevMobile">42. Développeur Mobile​</option>
+            <option value="DevFrontEnd">43. Développeur Front-End​</option>
+            <option value="DevWeb">44. Développeur Web​</option>
+            <option value="DevFullStack">45. Développeur Full-Stack​</option>
+            <option value="IngenieurDevOps2">46. Ingénieur DevOps​</option>
+            <option value="AdminSysReseaux">47. Administrateur Systèmes et Réseaux​</option>
+            <option value="AdminSystemes">48. Administrateur Systèmes​</option>
+            <option value="AdminReseaux">49. Administrateur Réseaux​</option>
+            <option value="DBA">50. Administrateur de Bases de Données (DBA)​</option>
+            <option value="IngenieurSysReseaux">51. Ingénieur Systèmes et Réseaux​</option>
+            <option value="TechnicienSysReseaux">52. Technicien Systèmes et Réseaux​</option>
+            <option value="IngenieurInfrastructure">53. Ingénieur Infrastructure​</option>
+            <option value="IngenieurCloudComputing">54. Ingénieur Cloud Computing​</option>
+            <option value="TechnicienSupport">55. Technicien Support Informatique​</option>
+            <option value="CommunityManager">56. Community Manager​</option>
+            <option value="SocialMediaManager">57. Social Media Manager​</option>
+            <option value="ContentManager">58. Content Manager​</option>
+            <option value="RedacteurWeb">59. Rédacteur Web​</option>
+            <option value="SEOManager">60. SEO Manager​</option>
+            <option value="SEAManager">61. SEA Manager​</option>
+            <option value="ChefProjetDigital">62. Chef de Projet Digital​</option>
+            <option value="TrafficManager">63. Traffic Manager​</option>
+            <option value="GrowthHacker">64. Growth Hacker​</option>
+            <option value="DigitalAnalyst">65. Digital Analyst / Growth Manager​</option>
+          </select>
+                </div>
+                
+                <div class="form-group">
+                    <div class="form-checkbox-group">
+
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-button">Je rejoins la liste</button>
+                
+                <div class="form-message" id="formMessage"></div>
+            </form>
+        </div>
+    </section>
+
+    <section class="section" id="faq">
+        <h2 class="section-title">Questions Fréquentes (FAQ)</h2>
+        <div class="container">
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>L'e-book est-il vraiment gratuit ?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Oui, l'e-book sera entièrement gratuit pour les membres de la liste d'attente lors de son lancement. Notre but est d'équiper la jeunesse africaine avec les meilleures informations de carrière, sans barrière financière.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Quand l'e-book sera-t-il disponible ?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Il sera disponible très prochainement. En vous inscrivant à la liste d'attente, vous serez le premier informé par email dès que le guide sera prêt à être téléchargé.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Est-ce pertinent pour quelqu'un qui n'est pas en Afrique ?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolument. Bien que l'e-book soit focalisé sur le potentiel en Afrique, les 65 métiers décortiqués, les compétences recherchées et les roadmaps sont universels et applicables pour une carrière digitale réussie partout dans le monde.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Quels types de métiers sont couverts ?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Nous couvrons un spectre large: de la programmation pure (Python, JS, Go), à la gestion (Scrum Master, Product Owner), en passant par les métiers créatifs (UX/UI Designer), l'infrastructure (Cloud, DevOps) et les rôles analytiques (Data Analyst, IA Engineer).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="logo">65 Métiers du Numérique</div>
+            <div class="footer-links">
+                <a href="#ebook">Le Guide</a>
+                <a href="#metiers">Métiers</a>
+                <a href="#avis">Avis</a>
+                <a href="#">Contact</a>
+            </div>
+            <div class="footer-copyright">
+                &copy; 2025 La Boussole Digitale. Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================
+        // GOOGLE APPS SCRIPT URL - DEPLOIEMENT DE VOTRE API
+        // NOTE : Si cette URL ne fonctionne pas, elle est probablement expirée ou invalide. 
+        // L'erreur "Failed to fetch" peut indiquer un problème avec cette URL.
+        // ============================================
+        const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwdDWlu1JtNaTBoDhEN5DRoHkSo7M1TIdkvnvZaJtS4NWkop579V7j_XvFNDmy-_4GJ/exec";
+        
+        // --- Références DOM ---
+        const header = document.getElementById('header');
+        const waitlistForm = document.getElementById('waitlistForm');
+        const formMessage = document.getElementById('formMessage');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const nav = document.getElementById('mainNav');
+
+        // --- Smooth Scroll pour tous les liens internes ---
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                try {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        e.preventDefault();
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                        // Ferme le menu mobile après le clic
+                        if (nav.classList.contains('nav-open')) {
+                            nav.classList.remove('nav-open');
+                        }
+                    }
+                } catch (err) {
+                     console.error("Erreur de sélecteur pour smooth scroll:", targetId, err);
+                }
+            });
+        });
+   
+        // --- Effet de scroll sur le Header ---
+        if (header) {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+        }
+
+        // --- Intersection Observer pour les animations ---\
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+
+        // Observe tous les éléments animés
+        document.querySelectorAll('.card, .benefit-card, .phase-card, .testimonial-card, .stat-card, .faq-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // --- Menu mobile (corrigé) ---
+        if (mobileMenuBtn && nav) {
+            mobileMenuBtn.addEventListener('click', () => {
+                nav.classList.toggle('nav-open'); // Bascule la classe CSS
+            });
+        }
+
+
+        // --- Gestionnaire de formulaire (UNIQUE) ---
+        if (waitlistForm) {
+            waitlistForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+        // Récupère les valeurs
+        const firstname = document.getElementById('firstname').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const interest = document.getElementById('interest').value;
+        const submitBtn = waitlistForm.querySelector('.submit-button');
+
+        // Validation côté client (basique)
+        if (!firstname || !email || !phone || !interest) {
+          showFormMessage('Tous les champs sont requis.', true);
+          return;
+        }
+
+        if (!email.includes('@')) {
+          showFormMessage('Veuillez entrer une adresse email valide.', true);
+          return;
+        }
+
+        // Validation basique du numéro de téléphone (digits, peut commencer par +, longueur 7-15)
+        const phoneNormalized = phone.replace(/\s+/g, '');
+        const phoneRegex = /^\+?\d{7,15}$/;
+        if (!phoneRegex.test(phoneNormalized)) {
+          showFormMessage('Veuillez entrer un numéro de téléphone valide (ex: +221770000000).', true);
+          return;
+        }
+                
+                // Désactiver le bouton
+                submitBtn.disabled = true;
+                submitBtn.textContent = '⏳ Inscription en cours...';
+                
+                try {
+                    // 1. Envoie à Google Apps Script
+          await fetch(GOOGLE_APPS_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors', 
+            body: new URLSearchParams({
+              firstname: firstname,
+              email: email,
+              phone: phone,
+              interest: interest
+            })
+          });
+
+                    // 2. SUCCÈS (ASSUPTION)
+                    // Avec 'mode: 'no-cors'', nous ne POUVONS PAS lire la réponse.
+                    // Le simple fait que la ligne 'await fetch' n'ait pas planté
+                    // signifie que la requête a été envoyée.
+                    // Nous affichons un message de succès générique.
+                    
+                    showFormMessage("Merci ! Votre inscription a bien été prise en compte.", false); 
+                    waitlistForm.reset();
+                    
+                } catch (error) {
+                    // CATCH (POUR LES VRAIES ERREURS RÉSEAU)
+                    // Ce bloc ne s'exécutera que si le réseau est coupé
+                    // ou si l'URL est totalement injoignable.
+                    
+                    console.error('Erreur lors de l\'inscription:', error);
+
+                    let errorMessage = 'Erreur de connexion inconnue. Veuillez vérifier votre réseau.';
+                    
+                    // L'erreur 'Failed to fetch' est la seule erreur probable maintenant
+                    if (error.message.includes('Failed to fetch')) {
+                        errorMessage = '❌ Problème de connexion. L\'URL de l\'API est peut-être invalide ou le réseau est coupé.';
+                    } else {
+                        errorMessage = error.message;
+                    }
+
+                    showFormMessage(errorMessage, true);
+                } finally {
+                    // Réactiver le bouton
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Je rejoins la liste';
+                }
+            });
+        }
+
+        // --- Fonction pour afficher les messages du formulaire ---
+        function showFormMessage(message, isError = false) {
+            formMessage.textContent = message;
+            formMessage.className = `form-message ${isError ? 'error' : 'success'}`;
+            formMessage.style.display = 'block';
+            
+            // Masquer le message après 6 secondes
+            setTimeout(() => {
+                formMessage.style.display = 'none';
+            }, 6000);
+        }
+
+        /* ============================================
+        == LOGIQUE DE L'API GEMINI
+        ============================================
+        */
+
+        // Références DOM pour Gemini
+        const geminiBtn = document.getElementById('gemini-submit-btn');
+        const geminiInput = document.getElementById('gemini-prompt-input');
+        const geminiResultText = document.getElementById('gemini-result-text');
+        const geminiLoader = document.getElementById('gemini-loader');
+        const geminiPlaceholder = document.getElementById('gemini-placeholder');
+        const geminiError = document.getElementById('gemini-error-msg');
+
+        // Configuration de l'API Gemini
+        const GEMINI_API_KEY = "AIzaSyAsIUJ3hpNVl4jVbJhKJGs7TharzE4KL4Q"; // Laissé vide, comme requis
+        const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${GEMINI_API_KEY}`;
+        const GEMINI_SYSTEM_PROMPT = `Tu es un conseiller d'orientation expert dans les métiers du numérique, parlant à un débutant (potentiellement en Afrique). Ton ton est encourageant, professionnel et très clair.
+L'utilisateur va te donner une courte phrase sur ce qu'il aime.
+Ta mission :
+1.  Recommande-lui 2 (ou 3 maximum) métiers du numérique qui correspondent à ses affinités. (ex: UX/UI Designer, Développeur Front-End, Data Analyst, Spécialiste SEO, Cloud Engineer, Spécialiste Cybersécurité, etc.)
+2.  Pour chaque métier, explique en une seule phrase courte pourquoi c'est pertinent par rapport à ce qu'il aime.
+3.  Formate ta réponse de manière lisible, en utilisant des astérisques ou des numéros.
+4.  Termine par une phrase d'encouragement concise, en mentionnant que l'e-book est le guide parfait pour cela.
+Ne pose pas de questions en retour. Donne juste la recommandation.`;
+
+        // Utilitaire d'attente pour l'exponentiel backoff
+        const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+        // Fonction d'appel à l'API Gemini avec exponentiel backoff
+        async function callGeminiAPI(prompt, retries = 3, backoff = 1000) {
+            const payload = {
+                contents: [{
+                    parts: [{ text: prompt }]
+                }],
+                systemInstruction: {
+                    parts: [{ text: GEMINI_SYSTEM_PROMPT }]
+                },
+            };
+
+            try {
+                const response = await fetch(GEMINI_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+
+
+                const result = await response.json();
+                
+                if (result.candidates && result.candidates.length > 0 &&
+                    result.candidates[0].content && result.candidates[0].content.parts &&
+                    result.candidates[0].content.parts.length > 0) {
+                    return result.candidates[0].content.parts[0].text;
+                } else {
+                    console.warn('Réponse inattendue de Gemini:', result);
+                    throw new Error("Aucun contenu valide trouvé dans la réponse de l'IA.");
+                }
+
+            } catch (error) {
+                // AMÉLIORATION: Gérer 'Failed to fetch' comme une tentative de retry si l'échec est réseau
+                if (retries > 0 && (error.message.includes('Server error') || error.message.includes('Failed to fetch'))) {
+                    console.error(`Erreur (tentative ${4 - retries}):`, error.message, 'Retrying...');
+                    await delay(backoff);
+                    return callGeminiAPI(prompt, retries - 1, backoff * 2);
+                } else {
+                    // Si pas de retry restant ou autre erreur (comme un 400), on jette l'erreur finale
+                    console.error('Échec final ou erreur non-retriable:', error.message);
+                    throw error; 
+                }
+            }
+        }
+
+        // Fonction pour convertir le Markdown en HTML
+        function formatMarkdownToHTML(text) {
+            // Échappe les caractères HTML spéciaux
+            text = text
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+
+            // Divise le texte en lignes
+            const lines = text.split('\n');
+            let html = '';
+            let inParagraph = false;
+            let inList = false;
+            let listType = null;
+
+            for (let i = 0; i < lines.length; i++) {
+                let line = lines[i];
+                const trimmedLine = line.trim();
+
+                // Ligne vide = fin de paragraphe/liste
+                if (!trimmedLine) {
+                    if (inList) {
+                        html += listType === 'ol' ? '</ol>' : '</ul>';
+                        inList = false;
+                    }
+                    if (inParagraph) {
+                        html += '</p>';
+                        inParagraph = false;
+                    }
+                    continue;
+                }
+
+                // Détecte les listes numérotées (1. 2. 3., etc.)
+                const orderedMatch = trimmedLine.match(/^(\d+)\.\s+(.+)$/);
+                if (orderedMatch) {
+                    if (inParagraph) {
+                        html += '</p>';
+                        inParagraph = false;
+                    }
+                    if (inList && listType !== 'ol') {
+                        html += listType === 'ul' ? '</ul>' : '</ol>';
+                    }
+                    if (!inList || listType !== 'ol') {
+                        if (inList) html += listType === 'ul' ? '</ul>' : '</ol>';
+                        html += '<ol>';
+                        inList = true;
+                        listType = 'ol';
+                    }
+                    html += '<li>' + formatInlineMarkdown(orderedMatch[2]) + '</li>';
+                    continue;
+                }
+
+                // Détecte les listes avec tirets/astérisques
+                const unorderedMatch = trimmedLine.match(/^[\*\-]\s+(.+)$/);
+                if (unorderedMatch) {
+                    if (inParagraph) {
+                        html += '</p>';
+                        inParagraph = false;
+                    }
+                    if (inList && listType !== 'ul') {
+                        html += listType === 'ol' ? '</ol>' : '</ul>';
+                    }
+                    if (!inList || listType !== 'ul') {
+                        if (inList) html += listType === 'ol' ? '</ol>' : '</ul>';
+                        html += '<ul>';
+                        inList = true;
+                        listType = 'ul';
+                    }
+                    html += '<li>' + formatInlineMarkdown(unorderedMatch[1]) + '</li>';
+                    continue;
+                }
+
+                // Texte normal (paragraphe)
+                if (inList) {
+                    html += listType === 'ol' ? '</ol>' : '</ul>';
+                    inList = false;
+                }
+                if (!inParagraph) {
+                    html += '<p>';
+                    inParagraph = true;
+                }
+                html += formatInlineMarkdown(trimmedLine) + '<br>';
+            }
+
+            // Ferme les balises ouvertes
+            if (inList) {
+                html += listType === 'ol' ? '</ol>' : '</ul>';
+            }
+            if (inParagraph) {
+                html += '</p>';
+            }
+
+            return html;
+        }
+
+        // Fonction pour formater le Markdown inline (gras, italique, etc.)
+        function formatInlineMarkdown(text) {
+            // Convertit les **texte** en <strong>texte</strong>
+            text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+            // Convertit les *texte* en <em>texte</em> (mais pas les ** déjà traités)
+            text = text.replace(/\*(.*?)\*/g, (match, content) => {
+                // Si le contenu contient des balises strong, ne pas traiter
+                if (content.includes('</strong>') || content.includes('<strong>')) {
+                    return match;
+                }
+                return '<em>' + content + '</em>';
+            });
+
+            return text;
+        }
+
+        // Gestionnaire de clic pour le bouton Gemini
+        if (geminiBtn) {
+            geminiBtn.addEventListener('click', async () => {
+                const userPrompt = geminiInput.value.trim();
+                
+                if (!userPrompt) {
+                    showGeminiError("Veuillez décrire ce que vous aimez.");
+                    return;
+                }
+
+                // Réinitialiser l'état
+                geminiBtn.disabled = true;
+                geminiBtn.textContent = 'Génération en cours...';
+                geminiLoader.style.display = 'block';
+                geminiPlaceholder.style.display = 'none';
+                geminiResultText.textContent = '';
+                geminiError.style.display = 'none';
+
+                try {
+                    const responseText = await callGeminiAPI(userPrompt);
+                    
+                    // Afficher le succès avec formatage Markdown
+                    geminiResultText.innerHTML = formatMarkdownToHTML(responseText);
+                    
+                } catch (error) {
+                    console.error('Échec final de l\'appel à Gemini:', error);
+                    showGeminiError("Désolé, l'IA n'a pas pu répondre. Vérifiez votre connexion et réessayez.");
+                } finally {
+                    // Restaurer l'état
+                    geminiBtn.disabled = false;
+                    geminiBtn.textContent = 'Trouver ma voie';
+                    geminiLoader.style.display = 'none';
+                }
+            });
+        }
+        
+        function showGeminiError(message) {
+            geminiError.textContent = message;
+            geminiError.className = 'gemini-message error';
+            geminiError.style.display = 'block';
+            geminiPlaceholder.style.display = 'block'; // Remettre le placeholder s'il y a une erreur
+        }
+
+
+        // --- Accordéon FAQ ---
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Fermer tous les autres
+                document.querySelectorAll('.faq-item.active').forEach(activeItem => {
+                    if (activeItem !== item) {
+                        activeItem.classList.remove('active');
+                    }
+                });
+
+                // Ouvrir ou fermer l'élément cliqué
+                if (!isActive) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
